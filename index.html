@@ -2386,7 +2386,7 @@ function renderDashboard() {
 
   // ── USO GROQ (real desde Firestore + estimado hoy) ──
   var WHISPER_LIMIT_MIN = 480;  // 28,800 seg/día según Groq free tier
-  var LLAMA_LIMIT_K = 100;      // 100K tokens/día llama-3.3-70b-versatile
+  var LLAMA_LIMIT_K = 100;      // 100K tokens/día openai/gpt-oss-120b
 
   // Valores por defecto mientras carga
   var audioMinsTotal = 0, llamaTokensTotal = 0, llamaCallsTotal = 0;
@@ -4020,7 +4020,7 @@ async function renderNdsWap(el, note) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-groq-path': 'openai/v1/chat/completions' },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        model: 'openai/gpt-oss-120b',
         max_tokens: 600,
         messages: [{ role: 'user', content:
           'Esta es la transcripción de un audio de un broker inmobiliario describiendo una propiedad o situación. ' +
@@ -4327,7 +4327,7 @@ async function renderWhatsapp() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-groq-path': 'openai/v1/chat/completions' },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        model: 'openai/gpt-oss-120b',
         max_tokens: 600,
         messages: [{ role: 'user', content:
           'Esta es la transcripción de un audio de un broker inmobiliario describiendo una propiedad o situación. ' +
@@ -4507,7 +4507,7 @@ async function processAudio(file, _unused) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-groq-path': 'openai/v1/chat/completions' },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile', max_tokens: 1024,
+        model: 'openai/gpt-oss-120b', max_tokens: 1024,
         messages: [{ role: 'user', content: 'Analizá esta transcripción de audio y generá un resumen ejecutivo estructurado en JSON.\n\nTranscripción:\n' + transcripcion + '\n\nDevolvé SOLO un JSON válido con este formato exacto:\n{\n  "titulo": "título descriptivo corto (máx 5 palabras)",\n  "secciones": [\n    {\n      "titulo": "Nombre de sección",\n      "puntos": ["punto 1", "punto 2"]\n    }\n  ]\n}' }]
       })
     });
