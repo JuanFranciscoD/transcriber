@@ -295,7 +295,7 @@ export default async function handler(req, res) {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ_KEY}` },
           body: JSON.stringify({
-            model: 'llama-3.3-70b-versatile', max_tokens: 512,
+            model: 'openai/gpt-oss-120b', max_tokens: 512,
             messages: [{ role: 'user', content: 'Analizá este texto y generá un resumen estructurado en JSON.\n\nTexto:\n' + textoNota + '\n\nDevolvé SOLO un JSON válido con este formato exacto:\n{\n  "titulo": "título descriptivo corto (máx 5 palabras)",\n  "secciones": [\n    { "titulo": "Nombre de sección", "puntos": ["punto 1", "punto 2"] }\n  ]\n}' }],
           }),
         });
@@ -429,7 +429,7 @@ export default async function handler(req, res) {
             const pr = await fetch('https://api.groq.com/openai/v1/chat/completions', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ_KEY}` },
-              body: JSON.stringify({ model: 'llama-3.3-70b-versatile', max_tokens: 100,
+              body: JSON.stringify({ model: 'openai/gpt-oss-120b', max_tokens: 100,
                 messages: [{ role: 'user', content: `Hoy es ${hoyStr}. Devolvé SOLO JSON: {"iso":"YYYY-MM-DDTHH:MM:00","fecha":"DD/MM/YYYY","hora":"HH:MM"}. Si no hay hora usá "10:00". Texto: "${textMsg}"` }] }),
             });
             const pd = await pr.json();
@@ -570,7 +570,7 @@ export default async function handler(req, res) {
             const pr = await fetch('https://api.groq.com/openai/v1/chat/completions', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ_KEY}` },
-              body: JSON.stringify({ model: 'llama-3.3-70b-versatile', max_tokens: 100,
+              body: JSON.stringify({ model: 'openai/gpt-oss-120b', max_tokens: 100,
                 messages: [{ role: 'user', content: `Hoy es ${hoyStr}. Devolvé SOLO JSON: {"iso":"YYYY-MM-DDTHH:MM:00","fecha":"DD/MM/YYYY","hora":"HH:MM"}. Si no hay hora usá "10:00". Texto: "${textMsg}"` }] }),
             });
             const pd = await pr.json();
@@ -771,7 +771,7 @@ export default async function handler(req, res) {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ_KEY}` },
                 body: JSON.stringify({
-                  model: 'llama-3.3-70b-versatile', max_tokens: 100,
+                  model: 'openai/gpt-oss-120b', max_tokens: 100,
                   messages: [{ role: 'user', content:
                     `Hoy es ${hoyStr}. Resolvé la fecha relativa y devolvé SOLO JSON sin texto extra:\n` +
                     `{"iso":"YYYY-MM-DDTHH:MM:00","fecha":"DD/MM/YYYY","hora":"HH:MM"}\n` +
@@ -1263,7 +1263,7 @@ export default async function handler(req, res) {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ_KEY}` },
           body: JSON.stringify({
-            model: 'llama-3.3-70b-versatile',
+            model: 'openai/gpt-oss-120b',
             max_tokens: 800,
             messages: [
               { role: 'system', content: systemPrompt },
@@ -1288,7 +1288,7 @@ export default async function handler(req, res) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ_KEY}` },
         body: JSON.stringify({
-          model: 'llama-3.3-70b-versatile',
+          model: 'openai/gpt-oss-120b',
           max_tokens: 512,
           messages: [{
             role: 'user',
@@ -1395,7 +1395,7 @@ export default async function handler(req, res) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ_KEY}` },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        model: 'openai/gpt-oss-120b',
         max_tokens: 1024,
         messages: [{
           role: 'user',
