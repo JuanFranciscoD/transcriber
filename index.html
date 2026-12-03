@@ -21,38 +21,36 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Transcribeme" />
 <meta name="theme-color" id="theme-meta" content="#000000" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=Space+Mono:wght@400;700&family=Doto:wght@100..900&display=swap" rel="stylesheet" />
 <style>
 /* ── TOKENS ── */
 :root {
   --black: #000000;
-  --surface: #0D0D0D;
-  --surface-raised: #161616;
-  --border: #1E1E1E;
-  --border-visible: #2E2E2E;
-  --text-disabled: #555555;
-  --text-secondary: #888888;
-  --text-primary: #E0E0E0;
+  --surface: #1C1C1E;
+  --surface-raised: #2C2C2E;
+  --border: #38383A;
+  --border-visible: #48484A;
+  --text-disabled: #636366;
+  --text-secondary: #8E8E93;
+  --text-primary: #F2F2F7;
   --text-display: #FFFFFF;
-  --accent: #D71921;
+  --accent: #0A84FF;
+  --danger: #FF453A;
 
   /* Nothing neon palette */
-  --neon-orange: #FF6B2B;
-  --neon-green:  #C8FF00;
-  --neon-blue:   #00D2FF;
-  --neon-red:    #FF2D55;
+  --neon-orange: #FF9F0A;
+  --neon-green:  #30D158;
+  --neon-blue:   #0A84FF;
+  --neon-red:    #FF453A;
 
   /* Semantic */
-  --success: #C8FF00;       /* neon green */
-  --warning: #FF6B2B;       /* neon orange */
-  --interactive: #00D2FF;   /* neon blue */
+  --success: #30D158;       /* neon green */
+  --warning: #FF9F0A;       /* neon orange */
+  --interactive: #0A84FF;   /* neon blue */
 
   /* Neon glow alphas */
-  --neon-orange-bg: rgba(255,107,43,0.08);
-  --neon-green-bg:  rgba(200,255,0,0.07);
-  --neon-blue-bg:   rgba(0,210,255,0.07);
+  --neon-orange-bg: rgba(255,159,10,0.08);
+  --neon-green-bg:  rgba(48,209,88,0.07);
+  --neon-blue-bg:   rgba(10,132,255,0.07);
 }
 /* light mode eliminado — dark only */
 
@@ -60,18 +58,10 @@
 html, body {
   height: 100%;
   background: var(--black);
-  font-family: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
   color: var(--text-primary);
   font-size: 16px;
   line-height: 1.5;
-}
-/* Ambient glow background */
-body {
-  background-image:
-    radial-gradient(ellipse 70% 50% at 10% 5%,  rgba(255,107,43,0.18) 0%, transparent 65%),
-    radial-gradient(ellipse 60% 45% at 90% 85%, rgba(0,210,255,0.14) 0%, transparent 65%),
-    radial-gradient(ellipse 50% 40% at 55% 55%, rgba(200,255,0,0.07) 0%, transparent 65%);
-  background-attachment: fixed;
 }
 
 /* ── SCREEN TRANSITIONS ── */
@@ -112,22 +102,16 @@ body {
   animation: itemIn 200ms cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
 }
 
-/* ── DASH COUNT-UP — number pop-in ── */
-.dash-val-xl, .dash-val-md { opacity: 1; }
-.dash-val-xl.pop-in, .dash-val-md.pop-in {
-  animation: numPopIn 480ms cubic-bezier(0.34,1.45,0.64,1) both;
-}
-@keyframes numPopIn {
-  from { opacity: 0; transform: translateY(6px); filter: blur(3px); }
-  to   { opacity: 1; transform: translateY(0);   filter: blur(0); }
-}
+/* ── PRESS FEEDBACK ── */
+button, .icon-btn, .sheet-option, .nds-action { -webkit-tap-highlight-color: transparent; transition: transform 80ms cubic-bezier(.2,.8,.2,1), opacity 80ms; }
+button:active, .icon-btn:active, .sheet-option:active, .nds-action:active { transform: scale(.97); }
+[aria-busy="true"] { cursor: progress; opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .dash-val-xl.pop-in, .dash-val-md.pop-in { animation: none; }
+  button:active, .icon-btn:active, .sheet-option:active, .nds-action:active { transform: none; opacity: .7; }
 }
 
 /* ── SEG BAR ANIMATED ── */
 .seg-bar-block { transition: background 120ms ease-out; }
-.dash-seg-block { transition: background 120ms ease-out; }
 
 /* ── TOPBAR ── */
 .topbar {
@@ -142,11 +126,11 @@ body {
   position: sticky; top: 0; z-index: 10;
 }
 .topbar-title {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  
+  
   color: var(--text-display);
   flex: 1;
 }
@@ -177,10 +161,10 @@ body {
   border: 1px solid var(--border-visible);
   border-radius: 999px;
   padding: 6px 12px;
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  
+  
   color: var(--text-primary);
   background: transparent;
   cursor: pointer;
@@ -204,9 +188,9 @@ body {
   border: 1px solid rgba(255,255,255,0.08);
   border-radius: 10px;
   padding: 10px 12px 10px 36px;
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 12px;
-  letter-spacing: 0.04em;
+  
   color: var(--text-primary);
   outline: none;
   transition: border-color 150ms, background 150ms;
@@ -259,7 +243,7 @@ body {
   position: relative; z-index: 1;
 }
 .upload-card h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: inherit;
   font-size: 13px;
   font-weight: 500;
   color: var(--text-display);
@@ -267,9 +251,9 @@ body {
   position: relative; z-index: 1;
 }
 .upload-card p {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 11px;
-  letter-spacing: 0.05em;
+  
   color: var(--text-disabled);
   position: relative; z-index: 1;
 }
@@ -278,11 +262,11 @@ body {
 /* ── SECTION LABEL ── */
 .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; margin-top: 4px; }
 .section-label {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  
+  
   color: var(--text-disabled);
 }
 
@@ -291,14 +275,14 @@ body {
 .btn-outline {
   width: 100%; padding: 11px; border-radius: 10px;
   border: 1px solid var(--border-visible); background: transparent;
-  font-family: 'Space Mono', monospace; font-size: 10px;
-  letter-spacing: 0.08em; text-transform: uppercase;
+  font-family: inherit; font-size: 10px;
+   
   color: var(--text-secondary); cursor: pointer; transition: border-color 150ms, color 150ms;
   display: flex; align-items: center; justify-content: center; gap: 7px;
 }
 .btn-outline:active { border-color: var(--neon-blue); color: var(--neon-blue); }
 .btn-outline.primary {
-  border-color: rgba(200,255,0,0.4); color: var(--neon-green);
+  border-color: rgba(48,209,88,0.4); color: var(--neon-green);
 }
 
 .folder-card {
@@ -329,8 +313,8 @@ body {
 .folder-info { flex: 1; min-width: 0; }
 .folder-info h3 { font-size: 14px; font-weight: 500; color: var(--text-display); }
 .folder-info p {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px; letter-spacing: 0.04em;
+  font-family: inherit;
+  font-size: 11px; 
   color: var(--text-disabled); margin-top: 2px;
 }
 .folder-chevron {
@@ -367,55 +351,6 @@ body {
 }
 .folder-notes-inline .note-item-wrap:last-child .note-item { border-bottom: none; }
 
-/* ── RECENT RAIL ── */
-.recent-rail {
-  display: flex; gap: 10px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding: 4px 0 12px;
-}
-.recent-rail::-webkit-scrollbar { display: none; }
-.recent-card {
-  flex-shrink: 0;
-  width: 140px;
-  border-radius: 12px;
-  padding: 12px;
-  border: 1px solid var(--border-visible);
-  background: var(--surface);
-  scroll-snap-align: start;
-  cursor: pointer;
-  transition: opacity 150ms;
-  opacity: 0;
-  transform: translateX(10px);
-}
-.recent-card.visible {
-  animation: recentCardIn 280ms cubic-bezier(0.22,1,0.36,1) forwards;
-}
-@keyframes recentCardIn {
-  to { opacity: 1; transform: translateX(0); }
-}
-.recent-card:active { opacity: 0.6; }
-.recent-card-icon {
-  width: 28px; height: 28px;
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: 8px;
-  flex-shrink: 0;
-}
-.recent-card-title {
-  font-size: 12px; font-weight: 500;
-  color: var(--text-display);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  margin-bottom: 4px;
-}
-.recent-card-meta {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px; color: var(--text-disabled);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-
 /* ── NOTE LIST — acento izquierdo por fuente ── */
 .note-item-wrap[data-source="telegram"] .note-item,
 .note-item-wrap[data-source="telegram-video"] .note-item { border-left: 2px solid var(--neon-blue); padding-left: 10px; }
@@ -429,7 +364,7 @@ body {
   border-color: var(--neon-blue); color: var(--neon-blue); background: var(--neon-blue-bg);
 }
 .note-item-wrap[data-source="mic"] .note-thumb {
-  border-color: var(--accent); color: var(--accent); background: rgba(215,25,33,0.07);
+  border-color: var(--accent); color: var(--accent); background: rgba(10,132,255,0.07);
 }
 .note-item-wrap[data-source="upload"] .note-thumb,
 .note-item-wrap[data-source="file"] .note-thumb {
@@ -491,8 +426,8 @@ body {
 }
 .nds-tab {
   flex: 1; padding: 10px 8px;
-  font-family: 'Space Mono', monospace;
-  font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  font-family: inherit;
+  font-size: 10px; font-weight: 700;  
   color: var(--text-disabled);
   border: none; background: transparent; cursor: pointer;
   border-bottom: 2px solid transparent;
@@ -510,8 +445,8 @@ body {
 .nds-action {
   flex: 1; padding: 12px 4px;
   display: flex; flex-direction: column; align-items: center; gap: 4px;
-  font-family: 'Space Mono', monospace;
-  font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+  font-family: inherit;
+  font-size: 10px;  
   color: var(--text-secondary);
   border: none; background: transparent; cursor: pointer;
   border-right: 1px solid var(--border);
@@ -519,7 +454,7 @@ body {
 }
 .nds-action:last-child { border-right: none; }
 .nds-action:active { color: var(--text-display); }
-.nds-action.danger { color: var(--accent); }
+.nds-action.danger { color: var(--danger); }
 
 /* ── NOTE ITEM ── */
 .note-item-wrap {
@@ -530,12 +465,12 @@ body {
 }
 .note-item-wrap .delete-reveal {
   position: absolute; right: 0; top: 0; height: 100%; width: 80px;
-  background: var(--accent);
+  background: var(--danger);
   display: flex; align-items: center; justify-content: center;
   flex-direction: column; gap: 4px;
   color: white;
-  font-family: 'Space Mono', monospace;
-  font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
+  font-family: inherit;
+  font-size: 10px;  
   /* Oculto hasta que el swipe lo revele */
   clip-path: inset(0 0 0 100%);
   transition: clip-path 0ms;
@@ -569,26 +504,26 @@ body {
 .note-info h3 { font-size: 14px; font-weight: 500; color: var(--text-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; }
 .note-meta { display: flex; align-items: center; gap: 8px; margin-top: 3px; }
 .note-meta span {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px; color: var(--text-disabled); letter-spacing: 0.03em;
+  font-family: inherit;
+  font-size: 11px; color: var(--text-disabled); 
 }
 .note-duration {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px; letter-spacing: 0.05em;
+  font-family: inherit;
+  font-size: 10px; 
   color: var(--text-disabled);
   border: 1px solid var(--border-visible);
   border-radius: 2px; padding: 1px 5px;
 }
 /* ── SOURCE BADGE ── */
 .source-badge {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  font-family: inherit;
+  font-size: 10px; font-weight: 700;  
   padding: 2px 8px; border-radius: 9999px;
   display: inline-flex; align-items: center; gap: 3px;
   flex-shrink: 0; line-height: 1.4;
 }
-.source-badge.tg   { background: rgba(0,210,255,0.12);   color: var(--neon-blue);   }
-.source-badge.up   { background: rgba(255,107,43,0.12);  color: var(--neon-orange); }
+.source-badge.tg   { background: rgba(10,132,255,0.12);   color: var(--neon-blue);   }
+.source-badge.up   { background: rgba(255,159,10,0.12);  color: var(--neon-orange); }
 .source-badge.rec  { background: var(--surface-raised);  color: var(--text-secondary); }
 .note-chevron { color: var(--text-disabled); flex-shrink: 0; }
 
@@ -602,9 +537,9 @@ body {
   margin: 0 auto 16px; color: var(--text-disabled);
 }
 .empty-state p {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--text-disabled);
+  font-family: inherit;
+  font-size: 11px; 
+   color: var(--text-disabled);
 }
 
 /* ── PROCESSING ── */
@@ -617,13 +552,13 @@ body {
   display: flex; justify-content: space-between; width: 100%; max-width: 280px; margin-bottom: 8px;
 }
 .seg-progress-title {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  font-family: inherit;
+  font-size: 11px;  
   color: var(--text-secondary);
 }
 .seg-progress-pct {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px; letter-spacing: 0.04em;
+  font-family: inherit;
+  font-size: 11px; 
   color: var(--text-display);
 }
 .seg-bar {
@@ -636,13 +571,13 @@ body {
 }
 .seg-bar-block.filled { background: var(--neon-green); }
 .processing-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: inherit;
   font-size: 18px; font-weight: 300; color: var(--text-display);
   margin-bottom: 6px; letter-spacing: -0.01em;
 }
 .processing-sub {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px; letter-spacing: 0.04em;
+  font-family: inherit;
+  font-size: 11px; 
   color: var(--text-disabled);
   max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
@@ -653,7 +588,7 @@ body {
   border-radius: 0;
   transition: height 80ms ease-out, background 80ms;
 }
-.rec-bar.active { background: var(--accent); }
+.rec-bar.active { background: var(--danger); }
 
 /* ── THINKING INDICATOR ── */
 .thinking-wrap {
@@ -667,8 +602,8 @@ body {
 .thinking-words {
   display: inline-grid;
   overflow: hidden;
-  font-family: 'Space Mono', monospace;
-  font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
+  font-family: inherit;
+  font-size: 13px;  
 }
 .thinking-spacer {
   /* invisible — holds the width of the longest word */
@@ -742,26 +677,26 @@ body {
   pointer-events: none;
 }
 .audio-time {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 11px; color: var(--text-secondary);
   display: flex; justify-content: space-between;
 }
 
 /* ── DURATION BADGE — shadcn pill style ── */
 .dur-badge {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
+  font-family: inherit;
+  font-size: 10px; font-weight: 700; 
   padding: 2px 8px; border-radius: 9999px;
   display: inline-block; line-height: 1.4;
 }
-.dur-badge.short  { background: rgba(200,255,0,0.12);  color: var(--neon-green);  }
-.dur-badge.medium { background: rgba(0,210,255,0.12);  color: var(--neon-blue);   }
-.dur-badge.long   { background: rgba(255,107,43,0.12); color: var(--neon-orange); }
+.dur-badge.short  { background: rgba(48,209,88,0.12);  color: var(--neon-green);  }
+.dur-badge.medium { background: rgba(10,132,255,0.12);  color: var(--neon-blue);   }
+.dur-badge.long   { background: rgba(255,159,10,0.12); color: var(--neon-orange); }
 
 /* ── DETAIL ── */
 .detail-title-row { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
 .detail-title-row h1 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: inherit;
   font-size: 15px; font-weight: 600;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;
   color: var(--text-display); letter-spacing: -0.02em;
@@ -786,9 +721,9 @@ body {
 .tab {
   flex: 1; padding: 10px;
   border: none; border-right: 1px solid var(--border-visible);
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 11px; font-weight: 400;
-  letter-spacing: 0.08em; text-transform: uppercase;
+   
   cursor: pointer;
   background: transparent;
   color: var(--text-disabled);
@@ -809,9 +744,9 @@ body {
 /* Sección del resumen — cada grupo tiene acento neon rotativo */
 .section-block { margin-bottom: 4px; border-radius: 2px; overflow: hidden; }
 .section-title {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 11px; font-weight: 700;
-  letter-spacing: 0.12em; text-transform: uppercase;
+   
   color: var(--neon-orange);
   margin: 0;
   padding: 10px 12px 8px;
@@ -824,7 +759,7 @@ body {
 .section-block:nth-child(3n+3) .section-title { color: var(--neon-green);  background: transparent; border-color: var(--neon-green); }
 
 .bullet {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: inherit;
   font-size: 14px; font-weight: 300;
   color: var(--text-primary); line-height: 1.65;
   padding: 8px 12px 8px 24px; position: relative;
@@ -839,7 +774,7 @@ body {
   background: var(--border-visible);
 }
 .transcript-text {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: inherit;
   font-size: 14px; font-weight: 300;
   color: var(--text-secondary); line-height: 1.9;
 }
@@ -859,8 +794,8 @@ body {
   background: transparent;
   border: none; border-right: 1px solid var(--border);
   padding: 10px 4px;
-  font-family: 'Space Mono', monospace;
-  font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
+  font-family: inherit;
+  font-size: 10px;  
   color: var(--text-disabled); cursor: pointer;
   transition: color 150ms;
 }
@@ -921,8 +856,8 @@ body {
   margin: 0 auto 20px;
 }
 .sheet-label {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: inherit;
+  font-size: 10px;  
   color: var(--text-disabled); margin-bottom: 12px;
 }
 .sheet-option {
@@ -944,7 +879,7 @@ body {
   color: var(--text-secondary); flex-shrink: 0;
 }
 .sheet-option-label {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: inherit;
   font-size: 14px; font-weight: 400; color: var(--text-primary);
 }
 
@@ -990,8 +925,8 @@ body {
   .modal-backdrop.open .modal { animation: none; transform: none; opacity: 1; }
 }
 .modal-title-label {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: inherit;
+  font-size: 10px;  
   color: var(--text-disabled); margin-bottom: 16px;
 }
 .modal input {
@@ -999,7 +934,7 @@ body {
   border: none; border-bottom: 1px solid var(--border-visible);
   background: transparent;
   padding: 10px 0;
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 14px; color: var(--text-display);
   outline: none; margin-bottom: 20px;
   transition: border-color 150ms;
@@ -1010,8 +945,8 @@ body {
 .modal-btns button {
   flex: 1; padding: 11px;
   border-radius: 999px;
-  font-family: 'Space Mono', monospace;
-  font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  font-family: inherit;
+  font-size: 11px;  
   cursor: pointer; transition: opacity 150ms;
 }
 .modal-cancel { background: transparent; border: 1px solid var(--border-visible); color: var(--text-secondary); }
@@ -1026,8 +961,8 @@ body {
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   border-top: 1px solid rgba(255,255,255,0.08);
   padding: 8px 16px;
-  font-family: 'Space Mono', monospace;
-  font-size: 11px; letter-spacing: 0.06em;
+  font-family: inherit;
+  font-size: 11px; 
   color: var(--text-display);
   z-index: 300;
   display: none;
@@ -1042,8 +977,8 @@ body {
   to   { opacity: 1; transform: translateY(0); }
 }
 .status-undo-btn {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  font-family: inherit;
+  font-size: 11px; font-weight: 700;  
   color: var(--neon-orange); background: none; border: none; cursor: pointer; padding: 0;
   display: none;
 }
@@ -1051,88 +986,18 @@ body {
 
 /* ── ERROR ── */
 .error-detail {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 11px; color: var(--text-secondary);
   margin-top: 12px; text-align: center; line-height: 1.7;
-  max-width: 280px; letter-spacing: 0.02em;
+  max-width: 280px; 
 }
 .error-code {
-  font-family: 'Space Mono', monospace;
+  font-family: inherit;
   font-size: 48px; font-weight: 700;
   color: var(--accent); margin-bottom: 8px;
   letter-spacing: -0.02em;
 }
 
-
-/* ── DASHBOARD ── */
-.dash-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-.dash-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-.dash-grid-23 { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-bottom: 8px; }
-.dash-card {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 12px;
-  padding: 14px;
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  box-shadow: 0 1px 0 rgba(255,255,255,0.05) inset, 0 4px 16px rgba(0,0,0,0.25);
-}
-.dash-label {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase;
-  color: var(--text-disabled);
-  margin-bottom: 8px;
-}
-.dash-val-xl {
-  font-family: 'Doto', monospace;
-  font-size: 42px; color: var(--text-display); line-height: 1;
-}
-.dash-val-md {
-  font-family: 'Space Mono', monospace;
-  font-size: 24px; color: var(--text-display); line-height: 1;
-}
-.dash-val-sm {
-  font-family: 'Space Mono', monospace;
-  font-size: 16px; color: var(--text-display); line-height: 1;
-}
-.dash-unit {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;
-  color: var(--text-disabled); margin-left: 3px;
-}
-.dash-sub {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px; letter-spacing: 0.03em;
-  color: var(--text-disabled); margin-top: 5px;
-}
-.dash-spark { display: flex; align-items: flex-end; gap: 3px; height: 40px; margin-top: 10px; }
-.dash-spark-bar { width: 9px; background: var(--border-visible); border-radius: 0; transition: background 200ms; }
-.dash-spark-bar.today { background: var(--text-display); }
-.dash-day-labels { display: flex; justify-content: space-between; margin-top: 5px; }
-.dash-day-label {
-  font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
-  text-transform: uppercase; color: var(--text-disabled); flex: 1; text-align: center;
-}
-.dash-day-label.today { color: var(--text-display); }
-.dash-folder-row {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 8px 0; border-bottom: 1px solid var(--border);
-  font-size: 13px;
-}
-.dash-folder-row:last-child { border-bottom: none; }
-.dash-folder-count {
-  font-family: 'Space Mono', monospace; font-size: 12px; color: var(--text-secondary);
-}
-.dash-seg { display: flex; gap: 2px; margin-top: 8px; }
-.dash-seg-block { flex: 1; height: 5px; background: var(--border); border-radius: 0; }
-.dash-seg-block.on { background: var(--success); }
-.dash-seg-block.warn { background: var(--warning); }
-.dash-status-pill {
-  font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.06em;
-  text-transform: uppercase; border: 1px solid var(--success); border-radius: 999px;
-  padding: 3px 10px; color: var(--success); display: inline-block;
-}
-.dash-status-pill.offline { border-color: var(--text-disabled); color: var(--text-disabled); }
 
 /* ── FAB ── */
 .fab-mic {
@@ -1140,7 +1005,7 @@ body {
   bottom: 28px; right: 20px;
   width: 56px; height: 56px;
   border-radius: 50%;
-  background: rgba(215,25,33,0.75);
+  background: rgba(255,69,58,0.9);
   backdrop-filter: blur(16px) saturate(180%);
   -webkit-backdrop-filter: blur(16px) saturate(180%);
   border: 1px solid rgba(255,100,100,0.25);
@@ -1148,12 +1013,12 @@ body {
   display: flex; align-items: center; justify-content: center;
   cursor: pointer;
   z-index: 50;
-  box-shadow: 0 4px 24px rgba(215,25,33,0.5), 0 1px 0 rgba(255,255,255,0.15) inset;
+  box-shadow: 0 4px 24px rgba(10,132,255,0.5), 0 1px 0 rgba(255,255,255,0.15) inset;
   transition: transform 150ms cubic-bezier(0.25,0.1,0.25,1), box-shadow 150ms;
 }
 .fab-mic:active {
   transform: scale(0.93);
-  box-shadow: 0 2px 12px rgba(215,25,33,0.35);
+  box-shadow: 0 2px 12px rgba(10,132,255,0.35);
 }
 /* Ocultar FAB cuando hay un sheet o modal abierto */
 .overlay.open ~ .fab-mic,
@@ -1185,11 +1050,32 @@ body {
   background: var(--text-display); color: var(--black);
   border: none; border-radius: 999px;
   padding: 12px 28px;
-  font-family: 'Space Mono', monospace;
-  font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  font-family: inherit;
+  font-size: 11px;  
   cursor: pointer; transition: opacity 150ms;
 }
 .btn-primary:active { opacity: 0.8; }
+
+/* ── APPLE STYLE (iOS) ── */
+.search-wrap svg { z-index: 1; }
+:root { --neon-orange: var(--accent); --neon-green: #30D158; --radius: 12px; }
+body { -webkit-font-smoothing: antialiased; }
+.topbar { background: rgba(0,0,0,.72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: .5px solid var(--border); }
+.topbar-title { font-size: 20px; font-weight: 700; color: var(--text-display); }
+.section-label { font-size: 13px; font-weight: 400; color: var(--text-secondary); }
+.search-input { background: var(--surface); border: none; border-radius: 10px; font-size: 16px; }
+.upload-card { background: var(--surface); border: none; border-radius: var(--radius); }
+.upload-icon-wrap { border: none; background: rgba(10,132,255,.15); color: var(--accent); border-radius: 50%; }
+.folder-card, .note-item-wrap .note-item { border-radius: var(--radius); }
+.folder-card { background: var(--surface); border: none; }
+.folder-card-head { background: transparent !important; }
+.note-item-wrap .note-item, .note-item-wrap[data-source] .note-item { border-left: none !important; padding-left: 0; }
+.note-item-wrap .note-thumb { border: none !important; }
+.nds-tabs, .tabs { background: var(--surface-raised); border-radius: 9px; padding: 2px; border: none; margin: 8px 16px; }
+.nds-tab, .tab { border: none !important; border-radius: 7px; font-size: 13px; font-weight: 500; color: var(--text-primary); }
+.nds-tab.active, .tab.active { background: #636366; color: #fff; border-bottom-color: transparent !important; }
+.sheet { border-radius: 14px 14px 0 0; background: var(--surface); }
+.fab-mic { box-shadow: 0 6px 20px rgba(0,0,0,.4); border: none; }
 </style>
 </head>
 <body>
@@ -1207,9 +1093,6 @@ body {
   </symbol>
   <symbol id="ic-folder-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/>
-  </symbol>
-  <symbol id="ic-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
   </symbol>
   <symbol id="ic-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <polyline points="9 18 15 12 9 6"/>
@@ -1253,9 +1136,6 @@ body {
   <symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
   </symbol>
-  <symbol id="ic-stats" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
-  </symbol>
   <symbol id="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
   </symbol>
@@ -1281,16 +1161,16 @@ body {
         <circle cx="24" cy="28" r="2" fill="var(--text-display)"/>
       </svg>
     </div>
-    <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:12px;">Transcribeme</div>
-    <div style="font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:500;color:var(--text-display);margin-bottom:8px;text-align:center;line-height:1.2;">Tus notas,<br>siempre sincronizadas.</div>
-    <div style="font-family:'Space Grotesk',sans-serif;font-size:15px;color:var(--text-secondary);text-align:center;margin-bottom:40px;line-height:1.6;">Iniciá sesión para guardar y acceder<br>a tus notas desde cualquier dispositivo.</div>
-    <button onclick="handleAuthClick()" style="display:flex;align-items:center;gap:10px;padding:14px 28px;background:var(--text-display);color:var(--black);border:none;border-radius:8px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:500;cursor:pointer;width:100%;max-width:320px;justify-content:center;">
+    <div style="font-family:inherit;font-size:10px;color:var(--text-secondary);margin-bottom:12px;">Transcribeme</div>
+    <div style="font-family:inherit;font-size:28px;font-weight:500;color:var(--text-display);margin-bottom:8px;text-align:center;line-height:1.2;">Tus notas,<br>siempre sincronizadas.</div>
+    <div style="font-family:inherit;font-size:15px;color:var(--text-secondary);text-align:center;margin-bottom:40px;line-height:1.6;">Iniciá sesión para guardar y acceder<br>a tus notas desde cualquier dispositivo.</div>
+    <button onclick="handleAuthClick()" style="display:flex;align-items:center;gap:10px;padding:14px 28px;background:var(--text-display);color:var(--black);border:none;border-radius:8px;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;width:100%;max-width:320px;justify-content:center;">
       <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.706A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.706V4.962H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.038l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.962L3.964 6.294C4.672 4.169 6.656 3.58 9 3.58z"/></svg>
       Continuar con Google
     </button>
   </div>
   <div style="padding:24px;text-align:center;">
-    <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-disabled);">Tus datos son privados y solo tuyos</div>
+    <div style="font-family:inherit;font-size:10px;color:var(--text-disabled);">Tus datos son privados y solo tuyos</div>
   </div>
 </div>
 
@@ -1299,12 +1179,6 @@ body {
   <div class="topbar">
     <span class="topbar-title">Transcribeme</span>
     <span id="sync-dot" class="sync-dot sync-offline" title="Sin conexión"></span>
-    <button class="icon-btn" onclick="showScreen('dashboard')" title="Dashboard">
-      <svg width="17" height="17"><use href="#ic-stats"/></svg>
-    </button>
-    <button class="icon-btn" onclick="loadFromFirebase()" title="Sincronizar">
-      <svg width="17" height="17"><use href="#ic-refresh"/></svg>
-    </button>
     <button class="icon-btn" onclick="openNewFolder()" title="Nueva carpeta">
       <svg width="17" height="17"><use href="#ic-folder-plus"/></svg>
     </button>
@@ -1428,7 +1302,7 @@ body {
   <div class="tabs">
     <button class="tab active" id="tab-resumen" onclick="switchTab('resumen')">Resumen</button>
     <button class="tab" id="tab-transcripcion" onclick="switchTab('transcripcion')">Transcripción</button>
-    <button class="tab" id="tab-whatsapp" onclick="switchTab('whatsapp')">WAP</button>
+    <button class="tab" id="tab-whatsapp" onclick="switchTab('whatsapp')">WhatsApp</button>
   </div>
   <div class="tab-content">
     <div id="tab-content-resumen"></div>
@@ -1452,144 +1326,6 @@ body {
       <svg width="16" height="16"><use href="#ic-share"/></svg>
       Compartir
     </button>
-  </div>
-</div>
-
-<!-- DASHBOARD -->
-<div id="screen-dashboard" class="screen">
-  <div class="topbar">
-    <button class="back-btn" onclick="showScreen('home', true)">
-      <svg width="16" height="16"><use href="#ic-chevron-left"/></svg>
-    </button>
-    <span class="topbar-title">Dashboard</span>
-    <span id="dash-sync-pill" class="dash-status-pill" style="margin-left:auto;font-size:9px;padding:2px 8px;">Synced</span>
-  </div>
-  <div class="content" style="padding:12px 12px 80px;">
-    <!-- fila 1: 3 métricas hero -->
-    <div class="dash-grid-3">
-      <div class="dash-card">
-        <div class="dash-label">Total notas</div>
-        <div class="dash-val-xl" id="dash-total">0</div>
-      </div>
-      <div class="dash-card">
-        <div class="dash-label">Minutos</div>
-        <div style="display:flex;align-items:baseline;gap:2px;">
-          <span class="dash-val-xl" id="dash-minutes">0</span>
-          <span class="dash-unit">min</span>
-        </div>
-      </div>
-      <div class="dash-card">
-        <div class="dash-label">Esta semana</div>
-        <div class="dash-val-xl" id="dash-week" style="color:var(--success);">0</div>
-        <div class="dash-sub" id="dash-week-trend"></div>
-      </div>
-    </div>
-    <!-- fila 2: sparkline + hora pico -->
-    <div class="dash-grid-23">
-      <div class="dash-card">
-        <div class="dash-label">Actividad — últimos 7 días</div>
-        <div class="dash-spark" id="dash-spark"></div>
-        <div class="dash-day-labels" id="dash-day-labels"></div>
-      </div>
-      <div class="dash-card">
-        <div class="dash-label">Hora pico</div>
-        <div style="margin-top:8px;">
-          <span class="dash-val-sm" id="dash-peak">—</span>
-          <span class="dash-unit">hs</span>
-        </div>
-        <div class="dash-sub" id="dash-avg-dur"></div>
-      </div>
-    </div>
-    <!-- fila 3: storage + carpetas -->
-    <div class="dash-grid-2">
-      <div class="dash-card">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;">
-          <span class="dash-label">Storage estimado</span>
-          <span style="font-family:'Space Mono',monospace;font-size:11px;color:var(--text-display);" id="dash-storage-val">0 MB</span>
-        </div>
-        <div class="dash-seg" id="dash-storage-bar"></div>
-        <div class="dash-sub" id="dash-storage-sub"></div>
-      </div>
-      <div class="dash-card" style="min-height:100px;">
-        <div class="dash-label">Carpetas</div>
-        <div id="dash-folders"></div>
-      </div>
-    </div>
-    <!-- fila 4: uso Groq -->
-    <div class="dash-card" style="margin-bottom:8px;">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;">
-        <span class="dash-label">Uso Groq API</span>
-        <a href="https://console.groq.com/usage" target="_blank" style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-secondary);text-decoration:none;border-bottom:1px solid var(--border-visible);padding-bottom:1px;">Ver consola ↗</a>
-      </div>
-      <!-- hoy vs total -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-        <!-- Audio -->
-        <div>
-          <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-disabled);margin-bottom:6px;">Audio transcrito</div>
-          <div style="display:flex;gap:16px;align-items:flex-end;">
-            <div>
-              <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--text-disabled);margin-bottom:1px;">HOY</div>
-              <div style="display:flex;align-items:baseline;gap:2px;">
-                <span style="font-family:'Space Mono',monospace;font-size:20px;color:var(--text-display);" id="dash-groq-audio">0</span>
-                <span style="font-family:'Space Mono',monospace;font-size:10px;color:var(--text-secondary);">min</span>
-              </div>
-            </div>
-            <div>
-              <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--text-disabled);margin-bottom:1px;">TOTAL</div>
-              <div style="display:flex;align-items:baseline;gap:2px;">
-                <span style="font-family:'Space Mono',monospace;font-size:14px;color:var(--text-secondary);" id="dash-groq-audio-total">—</span>
-                <span style="font-family:'Space Mono',monospace;font-size:9px;color:var(--text-disabled);">min</span>
-              </div>
-            </div>
-          </div>
-          <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--text-disabled);margin-top:3px;" id="dash-groq-audio-limit"></div>
-        </div>
-        <!-- Tokens -->
-        <div>
-          <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-disabled);margin-bottom:6px;">Tokens GPT OSS</div>
-          <div style="display:flex;gap:16px;align-items:flex-end;">
-            <div>
-              <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--text-disabled);margin-bottom:1px;">HOY</div>
-              <div style="display:flex;align-items:baseline;gap:2px;">
-                <span style="font-family:'Space Mono',monospace;font-size:20px;color:var(--text-display);" id="dash-groq-tokens">0</span>
-                <span style="font-family:'Space Mono',monospace;font-size:10px;color:var(--text-secondary);">k</span>
-              </div>
-            </div>
-            <div>
-              <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--text-disabled);margin-bottom:1px;">TOTAL</div>
-              <div style="display:flex;align-items:baseline;gap:2px;">
-                <span style="font-family:'Space Mono',monospace;font-size:14px;color:var(--text-secondary);" id="dash-groq-tokens-total">—</span>
-                <span style="font-family:'Space Mono',monospace;font-size:9px;color:var(--text-disabled);">k</span>
-              </div>
-            </div>
-          </div>
-          <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--text-disabled);margin-top:3px;" id="dash-groq-tokens-limit"></div>
-        </div>
-      </div>
-      <!-- barra whisper -->
-      <div style="margin-top:10px;">
-        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-          <span style="font-family:'Space Mono',monospace;font-size:9px;color:var(--text-disabled);">WHISPER — LÍMITE DIARIO</span>
-          <span style="font-family:'Space Mono',monospace;font-size:9px;color:var(--text-secondary);" id="dash-whisper-pct">0%</span>
-        </div>
-        <div class="dash-seg" id="dash-whisper-bar"></div>
-      </div>
-      <!-- barra llama -->
-      <div style="margin-top:8px;">
-        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-          <span style="font-family:'Space Mono',monospace;font-size:9px;color:var(--text-disabled);">GPT OSS 120B — LÍMITE DIARIO</span>
-          <span style="font-family:'Space Mono',monospace;font-size:9px;color:var(--text-secondary);" id="dash-llama-pct">0%</span>
-        </div>
-        <div class="dash-seg" id="dash-llama-bar"></div>
-      </div>
-      <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--text-disabled);margin-top:8px;">Barras = uso de hoy vs límite diario · Se reinicia medianoche UTC</div>
-    </div>
-    <!-- fila 5: última nota -->
-    <div class="dash-card" style="margin-bottom:8px;">
-      <div class="dash-label">Última nota</div>
-      <div id="dash-last-note" style="font-size:14px;color:var(--text-display);margin-top:4px;"></div>
-      <div class="dash-sub" id="dash-last-meta"></div>
-    </div>
   </div>
 </div>
 
@@ -1644,7 +1380,7 @@ body {
   </div>
   <div class="processing-wrap">
     <!-- Timer -->
-    <div style="font-family:'Doto',monospace; font-size:64px; color:var(--text-display); letter-spacing:0.04em; margin-bottom:16px;" id="rec-timer">00:00</div>
+    <div style="font-family:inherit; font-size:64px; color:var(--text-display);  margin-bottom:16px;" id="rec-timer">00:00</div>
 
     <!-- Live waveform bars -->
     <div id="rec-waveform" style="display:flex; align-items:center; justify-content:center; gap:3px; height:48px; margin-bottom:40px;">
@@ -1666,11 +1402,11 @@ body {
     ">
       <div id="rec-btn-inner" style="
         width:28px; height:28px; border-radius:50%;
-        background:var(--accent);
+        background:var(--danger);
         transition:border-radius 200ms cubic-bezier(0.25,0.1,0.25,1), width 200ms, height 200ms;
       "></div>
     </button>
-    <p id="rec-status" style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-disabled);">Toca para grabar</p>
+    <p id="rec-status" style="font-family:inherit; font-size:11px;   color:var(--text-disabled);">Toca para grabar</p>
   </div>
 </div>
 
@@ -1711,8 +1447,8 @@ body {
     </div>
     <div class="nds-tabs">
       <button class="nds-tab active" id="nds-tab-resumen" onclick="switchNdsTab('resumen')">Resumen</button>
-      <button class="nds-tab" id="nds-tab-transcript" onclick="switchNdsTab('transcript')">Transcript</button>
-      <button class="nds-tab" id="nds-tab-wap" onclick="switchNdsTab('wap')">WAP</button>
+      <button class="nds-tab" id="nds-tab-transcript" onclick="switchNdsTab('transcript')">Transcripción</button>
+      <button class="nds-tab" id="nds-tab-wap" onclick="switchNdsTab('wap')">WhatsApp</button>
     </div>
     <div class="nds-body" id="nds-body"></div>
     <div class="nds-actions">
@@ -1741,8 +1477,8 @@ body {
     <span class="sheet-option-label">Renombrar</span>
   </button>
   <button class="sheet-option" onclick="closeAllSheets(); setTimeout(function(){ deleteFolderById(_folderMenuId); }, 50)" style="color:var(--accent)">
-    <div class="opt-icon" style="border-color:var(--accent);color:var(--accent)"><svg width="16" height="16"><use href="#ic-trash"/></svg></div>
-    <span class="sheet-option-label" style="color:var(--accent)">Eliminar carpeta</span>
+    <div class="opt-icon" style="border-color:var(--danger);color:var(--danger)"><svg width="16" height="16"><use href="#ic-trash"/></svg></div>
+    <span class="sheet-option-label" style="color:var(--danger)">Eliminar carpeta</span>
   </button>
 </div>
 
@@ -1878,20 +1614,6 @@ async function addNoteFirebase(nota) {
     }
   } catch(e) { console.warn('Firebase addNote error:', e); }
 }
-async function loadFromFirebase() {
-  if (!db) return;
-  try {
-    var { doc, getDoc } = await import('https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js');
-    var snap = await getDoc(doc(db, 'users', getUserId()));
-    if (snap.exists()) {
-      var data = snap.data();
-      if (data.notes) { notes = data.notes; localStorage.setItem('transcriber-notes', JSON.stringify(notes)); }
-      if (data.folders) { folders = data.folders; localStorage.setItem('transcriber-folders', JSON.stringify(folders)); }
-      renderHome(); showStatus('[SINCRONIZADO]');
-    }
-  } catch(e) { console.warn('Firebase load error:', e); }
-}
-
 var _screenHistory = ['home'];
 
 function showScreen(name, isBack) {
@@ -1908,7 +1630,6 @@ function showScreen(name, isBack) {
     _screenHistory.pop();
   }
 
-  if (name === 'dashboard') renderDashboard();
 
   // FAB visible solo en home y folder
   var fab = document.getElementById('fab-mic');
@@ -1920,238 +1641,6 @@ function goBack() {
   showScreen(prev, true);
 }
 
-/* ── COUNT-UP ── */
-function countUp(el, target, duration, suffix) {
-  suffix = suffix || '';
-  var start = 0;
-  var startTime = null;
-  var rounded = target === Math.floor(target);
-  function step(ts) {
-    if (!startTime) startTime = ts;
-    var progress = Math.min((ts - startTime) / duration, 1);
-    // ease-out cubic
-    var eased = 1 - Math.pow(1 - progress, 3);
-    var val = eased * target;
-    el.textContent = rounded ? Math.round(val) + suffix : val.toFixed(1) + suffix;
-    if (progress < 1) requestAnimationFrame(step);
-    else el.textContent = target + suffix;
-  }
-  requestAnimationFrame(step);
-}
-
-/* ── DASHBOARD ── */
-function renderDashboard() {
-  var total = notes.length;
-  // Minutos totales desde duración guardada
-  var totalMins = 0;
-  notes.forEach(function(n) {
-    if (n.durationSecs) totalMins += n.durationSecs / 60;
-    else if (n.duration) {
-      // parse "2 min 30s" o "45s"
-      var m = n.duration.match(/(\d+)\s*min/);
-      var s = n.duration.match(/(\d+)\s*s/);
-      totalMins += (m ? parseInt(m[1]) : 0) + (s ? parseInt(s[1]) / 60 : 0);
-    }
-  });
-
-  // Esta semana vs semana anterior
-  var now = Date.now();
-  var oneDay = 86400000;
-  var weekStart = now - 7 * oneDay;
-  var prevWeekStart = now - 14 * oneDay;
-  var thisWeekNotes = notes.filter(function(n){ return n.createdAt > weekStart; }).length;
-  var prevWeekNotes = notes.filter(function(n){ return n.createdAt > prevWeekStart && n.createdAt <= weekStart; }).length;
-  var weekTrend = prevWeekNotes > 0
-    ? (thisWeekNotes >= prevWeekNotes ? '↑ ' : '↓ ') + Math.abs(thisWeekNotes - prevWeekNotes) + ' vs sem ant'
-    : '';
-
-  // Sparkline últimos 7 días
-  var days = [];
-  for (var i = 6; i >= 0; i--) {
-    var dayStart = now - (i + 1) * oneDay;
-    var dayEnd = now - i * oneDay;
-    days.push(notes.filter(function(n){ return n.createdAt > dayStart && n.createdAt <= dayEnd; }).length);
-  }
-  var maxDay = Math.max.apply(null, days) || 1;
-  var dayNames = ['L','M','X','J','V','S','D'];
-  var todayIdx = (new Date().getDay() + 6) % 7; // 0=lun
-
-  // Hora pico
-  var hourCounts = new Array(24).fill(0);
-  notes.forEach(function(n) {
-    if (n.createdAt) hourCounts[new Date(n.createdAt).getHours()]++;
-  });
-  var peakHour = hourCounts.indexOf(Math.max.apply(null, hourCounts));
-  var peakStr = total > 0 ? peakHour + '–' + (peakHour + 2) : '—';
-
-  // Duración promedio
-  var avgMins = total > 0 ? totalMins / total : 0;
-  var avgStr = avgMins > 0
-    ? 'Prom ' + Math.floor(avgMins) + ' min ' + Math.round((avgMins % 1) * 60) + 's'
-    : '';
-
-  // Storage estimado (aprox 1MB/min de audio)
-  var storageMB = Math.round(totalMins * 1);
-  var storageMax = 200;
-  var storagePct = Math.min(storageMB / storageMax, 1);
-  var SEG = 20;
-
-  // Carpetas top 3
-  var folderCounts = {};
-  notes.forEach(function(n) { if (n.folderId) folderCounts[n.folderId] = (folderCounts[n.folderId] || 0) + 1; });
-  var noFolder = notes.filter(function(n){ return !n.folderId; }).length;
-  var topFolders = folders
-    .map(function(f){ return { name: f.name, icon: f.icon || '📁', count: folderCounts[f.id] || 0 }; })
-    .filter(function(f){ return f.count > 0; })
-    .sort(function(a, b){ return b.count - a.count; })
-    .slice(0, 3);
-
-  // ── USO GROQ (real desde Firestore + estimado hoy) ──
-  var WHISPER_LIMIT_MIN = 480;  // 28,800 seg/día según Groq free tier
-  var LLAMA_LIMIT_K = 100;      // 100K tokens/día openai/gpt-oss-120b
-
-  // Valores por defecto mientras carga
-  var audioMinsTotal = 0, llamaTokensTotal = 0, llamaCallsTotal = 0;
-
-  // Carga async desde Firestore y actualiza UI cuando llega
-  if (currentUser) {
-    import('https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js').then(function(fb) {
-      var db2 = fb.getFirestore();
-      var usageRef = fb.doc(db2, 'users', currentUser.uid, 'meta', 'usage');
-      fb.getDoc(usageRef).then(function(snap) {
-        var d = snap.exists() ? snap.data() : {};
-        var today2 = new Date().toISOString().slice(0, 10);
-        // Hoy
-        var wMinsToday = Math.round((d['day_' + today2 + '_whisperMins'] || 0) * 10) / 10;
-        var lTokTodayK = Math.round((d['day_' + today2 + '_llamaTokens'] || 0) / 100) / 10;
-        var callsToday = d['day_' + today2 + '_calls'] || 0;
-        // Total acumulado
-        var wMinsTotal = Math.round((d.whisperMins || 0) * 10) / 10;
-        var lTokTotalK = Math.round((d.llamaTokens || 0) / 100) / 10;
-        var callsTotal = d.calls || 0;
-
-        var whisperPct2 = Math.min(wMinsToday / WHISPER_LIMIT_MIN, 1);
-        var llamaPct2 = Math.min(lTokTodayK / LLAMA_LIMIT_K, 1);
-        var SEG2 = 20;
-
-        countUp(document.getElementById('dash-groq-audio'), wMinsToday, 400);
-        document.getElementById('dash-groq-audio-total').textContent = wMinsTotal;
-        document.getElementById('dash-groq-audio-limit').textContent = callsToday + ' transcripciones hoy · ' + callsTotal + ' totales';
-        countUp(document.getElementById('dash-groq-tokens'), lTokTodayK, 400);
-        document.getElementById('dash-groq-tokens-total').textContent = lTokTotalK;
-
-        // Barras = % del límite diario, basado en uso de HOY
-        var wBar = document.getElementById('dash-whisper-bar');
-        wBar.innerHTML = '';
-        document.getElementById('dash-whisper-pct').textContent = Math.round(whisperPct2 * 100) + '% día';
-        var wSegs = Math.round(whisperPct2 * SEG2);
-        for (var w = 0; w < SEG2; w++) {
-          var ws = document.createElement('div'); ws.className = 'dash-seg-block'; wBar.appendChild(ws);
-          if (w < wSegs) { (function(el,i,cls){ setTimeout(function(){ el.classList.add(cls); }, 300+i*30); })(ws,w,whisperPct2>0.8?'warn':'on'); }
-        }
-        var lBar = document.getElementById('dash-llama-bar');
-        lBar.innerHTML = '';
-        document.getElementById('dash-llama-pct').textContent = Math.round(llamaPct2 * 100) + '% día';
-        var lSegs = Math.round(llamaPct2 * SEG2);
-        for (var l = 0; l < SEG2; l++) {
-          var ls = document.createElement('div'); ls.className = 'dash-seg-block'; lBar.appendChild(ls);
-          if (l < lSegs) { (function(el,i,cls){ setTimeout(function(){ el.classList.add(cls); }, 350+i*30); })(ls,l,llamaPct2>0.8?'warn':'on'); }
-        }
-      }).catch(function(){});
-    }).catch(function(){});
-  }
-
-  // Mostrar 0 mientras carga (se sobreescribe arriba)
-  var whisperPct = 0, llamaPct = 0, SEG = 20;
-  countUp(document.getElementById('dash-groq-audio'), 0, 0);
-  document.getElementById('dash-groq-audio-limit').textContent = 'Cargando...';
-  countUp(document.getElementById('dash-groq-tokens'), 0, 0);
-  document.getElementById('dash-groq-tokens-limit').textContent = 'Cargando...';
-
-  // (barras renderizadas async desde Firestore arriba)
-
-  // Última nota
-  var sorted = notes.slice().sort(function(a,b){ return (b.createdAt||0) - (a.createdAt||0); });
-  var last = sorted[0];
-
-  // Sync pill
-  var pill = document.getElementById('dash-sync-pill');
-  if (currentUser) { pill.textContent = '● SYNCED'; pill.className = 'dash-status-pill'; }
-  else { pill.textContent = '○ LOCAL'; pill.className = 'dash-status-pill offline'; }
-
-  // Render — count-up + pop-in for hero numbers
-  document.querySelectorAll('.dash-val-xl, .dash-val-md').forEach(function(el, i) {
-    el.classList.remove('pop-in');
-    void el.offsetWidth; // reflow para reiniciar animación
-    el.style.animationDelay = (i * 60) + 'ms';
-    el.classList.add('pop-in');
-  });
-  countUp(document.getElementById('dash-total'), total, 600);
-  countUp(document.getElementById('dash-minutes'), Math.round(totalMins), 700);
-  var weekEl = document.getElementById('dash-week');
-  weekEl.style.color = thisWeekNotes > prevWeekNotes ? 'var(--success)' : thisWeekNotes < prevWeekNotes ? 'var(--accent)' : 'var(--text-display)';
-  countUp(weekEl, thisWeekNotes, 500);
-  document.getElementById('dash-week-trend').textContent = weekTrend;
-  document.getElementById('dash-peak').textContent = peakStr;
-  document.getElementById('dash-avg-dur').textContent = avgStr;
-
-  // Sparkline
-  var spark = document.getElementById('dash-spark');
-  spark.innerHTML = '';
-  var dayLabels = document.getElementById('dash-day-labels');
-  dayLabels.innerHTML = '';
-  days.forEach(function(count, i) {
-    var pct = Math.max(count / maxDay, 0.05);
-    var bar = document.createElement('div');
-    bar.className = 'dash-spark-bar' + (i === 6 ? ' today' : '');
-    bar.style.height = Math.round(pct * 100) + '%';
-    bar.style.flex = '1';
-    if (count > 0 && i !== 6) bar.style.background = 'var(--text-secondary)';
-    spark.appendChild(bar);
-    var lbl = document.createElement('div');
-    lbl.className = 'dash-day-label' + (i === 6 ? ' today' : '');
-    lbl.textContent = dayNames[(todayIdx - 6 + i + 7) % 7];
-    dayLabels.appendChild(lbl);
-  });
-
-  // Storage bar — animated fill
-  var storageBar = document.getElementById('dash-storage-bar');
-  storageBar.innerHTML = '';
-  var filledSegs = Math.round(storagePct * SEG);
-  var segEls = [];
-  for (var j = 0; j < SEG; j++) {
-    var seg = document.createElement('div');
-    seg.className = 'dash-seg-block';
-    storageBar.appendChild(seg);
-    segEls.push({ el: seg, filled: j < filledSegs, cls: storagePct > 0.8 ? 'warn' : 'on' });
-  }
-  segEls.forEach(function(s, idx) {
-    if (s.filled) setTimeout(function(){ s.el.classList.add(s.cls); }, 300 + idx * 30);
-  });
-  document.getElementById('dash-storage-val').textContent = storageMB + ' MB';
-  document.getElementById('dash-storage-sub').textContent = storageMB + ' MB / ' + storageMax + ' MB estimado';
-
-  // Carpetas
-  var foldersEl = document.getElementById('dash-folders');
-  var html = '';
-  topFolders.forEach(function(f) {
-    html += '<div class="dash-folder-row"><span>' + f.icon + ' ' + escHtml(f.name) + '</span><span class="dash-folder-count">' + f.count + '</span></div>';
-  });
-  if (noFolder > 0) html += '<div class="dash-folder-row"><span style="color:var(--text-disabled)">Sin carpeta</span><span class="dash-folder-count" style="color:var(--text-disabled)">' + noFolder + '</span></div>';
-  if (!html) html = '<div class="dash-sub" style="margin-top:4px;">Sin carpetas aún</div>';
-  foldersEl.innerHTML = html;
-
-  // Última nota
-  if (last) {
-    document.getElementById('dash-last-note').textContent = last.title || 'Sin título';
-    var folder = last.folderId ? folders.find(function(f){ return f.id === last.folderId; }) : null;
-    var dateStr = last.createdAt ? new Date(last.createdAt).toLocaleString('es-AR', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) : '';
-    document.getElementById('dash-last-meta').textContent = dateStr + (folder ? ' · ' + (folder.icon||'') + ' ' + folder.name : '');
-  } else {
-    document.getElementById('dash-last-note').textContent = 'Ninguna todavía';
-    document.getElementById('dash-last-meta').textContent = '';
-  }
-}
 function escHtml(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
@@ -2162,32 +1651,12 @@ function checkKeys() {}
 
 /* ── FOLDER COLORS ── */
 var FOLDER_COLORS = [
-  { bg: 'rgba(0,210,255,0.10)',  color: 'var(--neon-blue)',   border: 'rgba(0,210,255,0.25)' },
-  { bg: 'rgba(255,107,43,0.10)', color: 'var(--neon-orange)', border: 'rgba(255,107,43,0.25)' },
-  { bg: 'rgba(200,255,0,0.10)',  color: 'var(--neon-green)',  border: 'rgba(200,255,0,0.25)' },
-  { bg: 'rgba(215,25,33,0.10)',  color: 'var(--accent)',      border: 'rgba(215,25,33,0.25)' },
+  { bg: 'rgba(10,132,255,0.10)',  color: 'var(--neon-blue)',   border: 'rgba(10,132,255,0.25)' },
+  { bg: 'rgba(255,159,10,0.10)', color: 'var(--neon-orange)', border: 'rgba(255,159,10,0.25)' },
+  { bg: 'rgba(48,209,88,0.10)',  color: 'var(--neon-green)',  border: 'rgba(48,209,88,0.25)' },
+  { bg: 'rgba(10,132,255,0.10)',  color: 'var(--accent)',      border: 'rgba(10,132,255,0.25)' },
 ];
 function folderColor(idx) { return FOLDER_COLORS[idx % FOLDER_COLORS.length]; }
-
-function recentCardHtml(n) {
-  var src = n.source || 'upload';
-  var iconHref, iconBg, iconColor;
-  if (src === 'mic') {
-    iconHref = '#ic-mic'; iconBg = 'rgba(215,25,33,0.10)'; iconColor = 'var(--accent)';
-  } else if (src === 'telegram' || src === 'telegram-video') {
-    iconHref = '#ic-share'; iconBg = 'rgba(0,210,255,0.10)'; iconColor = 'var(--neon-blue)';
-  } else {
-    iconHref = '#ic-file-text'; iconBg = 'rgba(200,255,0,0.10)'; iconColor = 'var(--neon-green)';
-  }
-  var dur = n.duration ? '<span style="font-family:\'Space Mono\',monospace;font-size:9px;color:' + iconColor + ';">' + escHtml(n.duration) + '</span>' : '';
-  return '<div class="recent-card" onclick="openNoteSheet(\'' + n.id + '\')">' +
-    '<div class="recent-card-icon" style="background:' + iconBg + ';color:' + iconColor + ';">' +
-      '<svg width="14" height="14"><use href="' + iconHref + '"/></svg>' +
-    '</div>' +
-    '<div class="recent-card-title">' + escHtml(n.title) + '</div>' +
-    '<div class="recent-card-meta">' + escHtml(n.date || '') + (dur ? ' · ' : '') + (dur||'') + '</div>' +
-  '</div>';
-}
 
 /* ── RENDER HOME ── */
 function renderHome() {
@@ -2249,28 +1718,16 @@ function renderHome() {
         '<div class="folder-notes-inline ' + isOpen + '" data-folder-notes="' + f.id + '" style="border-left:2px solid ' + clr.border + '">' +
           (folderNotes.length > 0
             ? folderNotes.map(function(n){ return noteItemHtml(n, true); }).join('')
-            : '<div style="padding:14px;font-family:\'Space Mono\',monospace;font-size:11px;color:var(--text-disabled);">Sin notas aún</div>') +
+            : '<div style="padding:14px;font-family:inherit;font-size:11px;color:var(--text-disabled);">Sin notas aún</div>') +
         '</div>' +
       '</div>';
     });
   }
 
-  /* ── recientes — carril horizontal (top 5 sin carpeta) ── */
   var unfoldered = notes.filter(function(n){ return !n.folderId; });
-  var recentNotes = unfoldered.slice(0, 5);
-  var listNotes = unfoldered.slice(5);
-
-  if (recentNotes.length > 0) {
-    html += '<div class="section-header" style="margin-top:' + (folders.length>0?'20px':'0') + '"><span class="section-label">Recientes</span></div>';
-    html += '<div class="recent-rail" id="recent-rail">';
-    recentNotes.forEach(function(n) { html += recentCardHtml(n); });
-    html += '</div>';
-  }
-
-  /* ── todas — notas restantes sin carpeta ── */
-  if (listNotes.length > 0) {
-    html += '<div class="section-header" style="margin-top:4px"><span class="section-label">Todas</span></div>';
-    html += listNotes.map(noteItemHtml).join('');
+  if (unfoldered.length > 0) {
+    html += '<div class="section-header" style="margin-top:' + (folders.length>0?'20px':'0') + '"><span class="section-label">Notas</span></div>';
+    html += unfoldered.map(noteItemHtml).join('');
   }
 
   if (folders.length === 0 && unfoldered.length === 0) {
@@ -2283,11 +1740,6 @@ function renderHome() {
   /* stagger folder cards */
   c.querySelectorAll('.folder-card').forEach(function(el, i) {
     setTimeout(function() { el.classList.add('visible'); }, i * 60);
-  });
-
-  /* stagger recent rail cards */
-  c.querySelectorAll('.recent-card').forEach(function(el, i) {
-    setTimeout(function() { el.classList.add('visible'); }, i * 55);
   });
 
   /* stagger list notes */
@@ -2499,7 +1951,7 @@ async function renderNdsWap(el, note) {
   }
   // Loading
   el.innerHTML = '<div style="padding:20px 0;text-align:center;">' +
-    '<div style="font-family:\'Space Mono\',monospace;font-size:10px;letter-spacing:0.1em;color:var(--text-disabled);animation:shimmer 1.5s ease-in-out infinite;background:linear-gradient(90deg,var(--text-disabled) 0%,var(--text-display) 50%,var(--text-disabled) 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;">GENERANDO RELATO...</div>' +
+    '<div style="font-family:inherit;font-size:10px;color:var(--text-disabled);animation:shimmer 1.5s ease-in-out infinite;background:linear-gradient(90deg,var(--text-disabled) 0%,var(--text-display) 50%,var(--text-disabled) 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;">GENERANDO RELATO...</div>' +
     '</div>';
   try {
     var resp = await fetch('/api/groq', {
@@ -2534,10 +1986,10 @@ async function renderNdsWap(el, note) {
 function showNdsWapText(el, text) {
   el.innerHTML =
     '<div style="background:var(--surface);border-radius:4px;padding:16px;margin-bottom:16px;border:1px solid var(--border-visible);">' +
-      '<p style="font-family:\'Space Grotesk\',sans-serif;font-size:14px;color:var(--text-primary);line-height:1.75;white-space:pre-wrap;">' +
+      '<p style="font-family:inherit;font-size:14px;color:var(--text-primary);line-height:1.75;white-space:pre-wrap;">' +
       escHtml(text) + '</p>' +
     '</div>' +
-    '<button onclick="copyNdsWap()" style="width:100%;padding:12px;background:var(--text-display);color:var(--black);border:none;border-radius:4px;font-family:\'Space Mono\',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;font-weight:700;">' +
+    '<button onclick="copyNdsWap()" style="width:100%;padding:12px;background:var(--text-display);color:var(--black);border:none;border-radius:4px;font-family:inherit;font-size:11px;cursor:pointer;font-weight:700;">' +
       'Copiar para WhatsApp' +
     '</button>';
 }
@@ -2804,7 +2256,7 @@ async function renderWhatsapp() {
 
   // Mostrar loading
   el.innerHTML = '<div style="padding:20px 0;text-align:center;">' +
-    '<div style="font-family:\'Space Mono\',monospace;font-size:10px;letter-spacing:0.1em;color:var(--text-disabled);animation:shimmer 1.5s ease-in-out infinite;background:linear-gradient(90deg,var(--text-disabled) 0%,var(--text-display) 50%,var(--text-disabled) 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;">GENERANDO RELATO...</div>' +
+    '<div style="font-family:inherit;font-size:10px;color:var(--text-disabled);animation:shimmer 1.5s ease-in-out infinite;background:linear-gradient(90deg,var(--text-disabled) 0%,var(--text-display) 50%,var(--text-disabled) 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;">GENERANDO RELATO...</div>' +
     '</div>';
 
   try {
@@ -2842,10 +2294,10 @@ async function renderWhatsapp() {
 function showWhatsappText(el, text) {
   el.innerHTML =
     '<div style="background:var(--surface);border-radius:4px;padding:16px;margin-bottom:16px;border:1px solid var(--border-visible);">' +
-      '<p style="font-family:\'Space Grotesk\',sans-serif;font-size:14px;color:var(--text-primary);line-height:1.75;white-space:pre-wrap;">' +
+      '<p style="font-family:inherit;font-size:14px;color:var(--text-primary);line-height:1.75;white-space:pre-wrap;">' +
       escHtml(text) + '</p>' +
     '</div>' +
-    '<button onclick="copyWhatsapp()" style="width:100%;padding:12px;background:var(--text-display);color:var(--black);border:none;border-radius:4px;font-family:\'Space Mono\',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;font-weight:700;">' +
+    '<button onclick="copyWhatsapp()" style="width:100%;padding:12px;background:var(--text-display);color:var(--black);border:none;border-radius:4px;font-family:inherit;font-size:11px;cursor:pointer;font-weight:700;">' +
       'Copiar para WhatsApp' +
     '</button>';
 }
@@ -2890,7 +2342,7 @@ function openMoveSheet() {
         '<span class="sheet-option-label">' + escHtml(f.name) + '</span></button>';
     }
   });
-  if (!html) html = '<p style="font-family:Space Mono,monospace;font-size:11px;color:var(--text-disabled);letter-spacing:0.06em;padding:12px 0">NO HAY OTRAS CARPETAS</p>';
+  if (!html) html = '<p style="font-family:inherit;font-size:11px;color:var(--text-disabled);padding:12px 0">NO HAY OTRAS CARPETAS</p>';
   document.getElementById('move-folder-list').innerHTML = html;
   document.getElementById('move-sheet').classList.add('open');
   document.getElementById('overlay').classList.add('open');
@@ -3120,7 +2572,7 @@ function openConfirm(msg, callback) {
   input.value = '';
   var okBtn = document.querySelector('.modal-ok');
   okBtn.textContent = 'Eliminar';
-  okBtn.style.background = 'var(--accent)';
+  okBtn.style.background = 'var(--danger)';
   okBtn.style.color = '#fff';
   modalCallback = function() {
     okBtn.textContent = 'Guardar';
@@ -3315,7 +2767,7 @@ async function startRecording() {
   inner.style.borderRadius = '4px';
   inner.style.width = '22px'; inner.style.height = '22px';
   document.getElementById('rec-status').textContent = 'Grabando...';
-  document.getElementById('rec-status').style.color = 'var(--accent)';
+  document.getElementById('rec-status').style.color = 'var(--danger)';
 }
 
 function stopRecording() {
