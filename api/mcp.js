@@ -56,7 +56,7 @@ async function transcribir({ audio_url, audio_base64, mime_type, resumen = true 
   const texto = (wd.text || '').trim();
   const dur = wd.duration ? Math.round(wd.duration) : null;
   if (!texto) return 'No se detectó voz en el audio.';
-  if (!resumen) return texto;
+  if (!resumen || texto.length < 200) return texto;
 
   let res = '';
   try {
